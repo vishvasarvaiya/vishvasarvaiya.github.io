@@ -26,7 +26,8 @@ h1, h2, h3 { font-family: var(--title); font-weight: 800; line-height: 1.08; mar
 h2 { font-size: clamp(2rem, 4.6vw, 3rem); }
 .kicker { display: inline-block; font-weight: 900; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); margin-bottom: 8px; }
 .lead { color: var(--soft); font-size: 1.1rem; max-width: 56ch; }
-section { padding: 80px 0; }
+section { padding: 48px 0; }
+@media (max-width: 600px) { section { padding: 34px 0; } .final { margin-bottom: 40px; padding: 40px 20px; } .gp-grid { margin-top: 24px; } .f-grid { margin-top: 22px; } .feat { margin-top: 22px; } }
 /* toy look: white card with a soft 3D bottom edge, like the app */
 .toy { background: var(--card); border-radius: 22px; box-shadow: 0 5px 0 var(--line), 0 10px 24px rgba(200,80,140,.08); }
 
@@ -141,7 +142,7 @@ nav.top .links a.btn { color: var(--ink); }
 .ft h3 { font-size: 1.3rem; margin-bottom: 4px; } .ft p { margin: 0; color: var(--soft); font-size: .95rem; }
 
 /* the app's coral "Featured" card for the last call */
-.final { margin: 10px auto 70px; max-width: 1120px; border-radius: 32px; padding: 54px 24px; text-align: center; color: #fff; background: linear-gradient(135deg, #FF9A6B, #FF5C9D); box-shadow: 0 8px 0 var(--pink-d); position: relative; overflow: hidden; }
+.final { margin: 10px auto 48px; max-width: 1120px; border-radius: 32px; padding: 54px 24px; text-align: center; color: #fff; background: linear-gradient(135deg, #FF9A6B, #FF5C9D); box-shadow: 0 8px 0 var(--pink-d); position: relative; overflow: hidden; }
 @media (max-width: 1160px) { .final { margin-left: 20px; margin-right: 20px; } }
 .final > svg { width: 96px; height: 96px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.2)); }
 .final h2 { margin: 12px 0 6px; } .final p { margin: 0 auto; max-width: 46ch; color: rgba(255,255,255,.9); font-size: 1.1rem; }
@@ -205,12 +206,12 @@ footer a { color: var(--soft); }
   <div class="gp-grid"><div class="gp reveal"><div class="phone"><video muted loop playsinline preload="none" poster="gameplay/shuttleclash.jpg" data-src="gameplay/shuttleclash.mp4"></video></div><h3>Shuttle Clash</h3><p>3D badminton: time your clears, drops and smashes.</p><span class=tag>PLAY ONLINE</span></div><div class="gp reveal"><div class="phone"><video muted loop playsinline preload="none" poster="gameplay/stickclash.jpg" data-src="gameplay/stickclash.mp4"></video></div><h3>Stick Clash</h3><p>Floppy stickman duels with swords, hammers and more.</p><span class=tag>PLAY ONLINE</span></div><div class="gp reveal"><div class="phone"><video muted loop playsinline preload="none" poster="gameplay/tambola.jpg" data-src="gameplay/tambola.mp4"></video></div><h3>Tambola</h3><p>Housie with family: tickets, lines and Full House.</p><span class=tag>PLAY ONLINE</span></div><div class="gp reveal"><div class="phone"><video muted loop playsinline preload="none" poster="gameplay/steadynail.jpg" data-src="gameplay/steadynail.mp4"></video></div><h3>Steady Nail</h3><p>Tap in time to drive the nail without bending it.</p></div><div class="gp reveal"><div class="phone"><video muted loop playsinline preload="none" poster="gameplay/slideroll.jpg" data-src="gameplay/slideroll.mp4"></video></div><h3>Slide & Roll</h3><p>Slide the tiles, build the track, roll the ball home.</p></div><div class="gp reveal"><div class="phone"><video muted loop playsinline preload="none" poster="gameplay/snakesladders.jpg" data-src="gameplay/snakesladders.mp4"></video></div><h3>Snakes & Ladders</h3><p>The classic, with up to 10 players.</p><span class=tag>PLAY ONLINE</span></div></div>
 </div></section>
 
-<section id="trailer" style="padding-top:10px"><div class="wrap">
+<section id="trailer"><div class="wrap">
   <div class="reveal" style="text-align:center"><span class="kicker">See it in action</span><h2>Watch the trailer</h2><p class="lead" style="margin:6px auto 0">A minute of the games, the Playland Pass and Star Drops.</p></div>
   <div class="trailer toy reveal"><video controls preload="none" playsinline poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video></div>
 </div></section>
 
-<section id="friends" style="padding-top:20px"><div class="wrap"><div class="friends reveal">
+<section id="friends"><div class="wrap"><div class="friends reveal">
   <span class="kicker">Better together</span><h2>Play with your friends</h2>
   <p class="lead">58 games have online play. Make a room, share the code, and you're in the same game in seconds.</p>
   <div class="f-grid">
@@ -231,7 +232,7 @@ footer a { color: var(--soft); }
   <div class="more"><button class="btn btn-violet" id="more" type="button">Show all games</button></div>
 </div></section>
 
-<section style="padding-top:10px"><div class="wrap">
+<section><div class="wrap">
   <div class="reveal"><span class="kicker">Why you'll like it</span><h2>Made to be picked up anytime</h2></div>
   <div class="feat">
     <div class="ft toy reveal"><div class="em" style="background:#E8F8F1">✈️</div><h3>Works offline</h3><p>Flights, trains, no signal: every solo game plays without the internet.</p></div>
@@ -241,7 +242,7 @@ footer a { color: var(--soft); }
   </div>
 </div></section>
 
-<section id="faq" style="padding-top:10px"><div class="wrap">
+<section id="faq"><div class="wrap">
   <div class="reveal"><span class="kicker">Questions</span><h2>Good to know</h2></div>
   <div class="faq">
     <details class="toy" open><summary>Do I need the internet to play?</summary><p>No. Every solo game works offline: on a train, on a flight, or when your data runs out. You only need the internet to play with friends online.</p></details>
