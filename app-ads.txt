@@ -161,3 +161,5 @@ kidoz.net, 15467, RESELLER, a109366414b7335e
 netmarvel.com, 1011828, RESELLER, ca3509163a633862
 monetrix.ai, 10761, RESELLER
 vidazoo.com, 6a3384a48eca8f6ddad62520, RESELLER, b6ada874b4d7d0b2
+playdigo.com, 1965, RESELLER
+undertone.com, 4325, RESELLER
