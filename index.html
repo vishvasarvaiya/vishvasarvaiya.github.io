@@ -38,6 +38,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.1rem); } p { margin: 0; } a { color: inherit;
 /* hero: the night, the wall of games and the coaster from the app's own intro */
 .hero { position: relative; overflow: hidden; background: radial-gradient(90% 70% at 70% 30%, #6A35B8, #3A1A78 50%, var(--night)); color: #fff; padding: 118px 0 0; }
 .wall { position: absolute; inset: -14% -10%; background: url(wall.webp) center/760px; opacity: .2; transform: rotate(-9deg); animation: wall 60s linear infinite; }
+@keyframes bob { 50% { translate: 0 -9px; } }
 @keyframes wall { to { background-position: calc(50% + 760px) calc(50% + 760px); } }
 .hin { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr 1fr; gap: 30px; align-items: center; }
 .hero h1 { font-size: clamp(2.9rem, 7vw, 5.1rem); letter-spacing: -.01em; text-shadow: 0 4px 0 #1A0A38; } .hero h1 span { display: block; color: #FFC93C; } .hero .lead { color: #E3D6F7; font-size: 1.2rem; margin: 18px 0 28px; }
@@ -66,6 +67,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.1rem); } p { margin: 0; } a { color: inherit;
 .cats { display: flex; gap: 8px; flex-wrap: wrap; } .cats button { min-height: 50px; padding: 0 17px; border: 0; border-radius: 17px; font: 800 1.02rem var(--title); background: #fff; box-shadow: 0 3px 0 #E3D0EC; } .cats [aria-pressed=true] { background: linear-gradient(#9C7FFF, #7A57F0); color: #fff; box-shadow: inset 0 2px 0 #ffffff66, 0 3px 0 #5A3AC8; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 18px; }
 .g { position: relative; overflow: hidden; aspect-ratio: 400/514; border: 0; padding: 0; border-radius: 24px; box-shadow: 0 0 0 3px #fff, 0 6px 0 3px #E0CBEA, 0 14px 26px #3a1f5a26; transition: transform .18s; } .g:hover { transform: translateY(-5px) rotate(-.6deg); } .g img { position: absolute; inset: 0; width: 100%; height: 100%; }
+summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; flex: none; width: 11px; height: 11px; margin-right: 4px; border: solid #8B6CFF; border-width: 0 4px 4px 0; border-radius: 2px; transform: rotate(45deg) translate(-3px, -3px); transition: transform .2s; } details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
 .g b { position: absolute; left: 8px; right: 8px; top: 0; height: 24%; display: grid; place-items: center; text-align: center; font: 900 1.12rem/1.02 Poster, sans-serif; text-transform: uppercase; } .g i { position: absolute; left: 9px; bottom: 9px; font: 800 .74rem/1 Nunito, sans-serif; background: #fff; color: #17824F; border-radius: 9px; padding: 6px 9px; } .g i.s { left: auto; right: 9px; color: #A2470A; background: #FFE08A; }
 .more { text-align: center; margin-top: 34px; } .none { padding: 40px 0; text-align: center; font-weight: 800; }
 dialog { border: 0; padding: 0; border-radius: 32px; width: min(420px, calc(100vw - 32px)); max-height: 92vh; color: var(--ink); background: #fff; box-shadow: 0 30px 80px #1a0a38a6; } dialog::backdrop { background: #24104Ab8; } .d { padding: 22px; text-align: center; } .d .g { width: 200px; margin: 6px auto 20px; } .d h3 { font-size: 1.8rem; } .d p { color: var(--soft); margin: 8px 0 20px; } .d .btn { width: 100%; } .x { z-index: 2; position: absolute; right: 14px; top: 14px; width: 46px; height: 46px; border: 0; border-radius: 15px; background: #F4EAF9; font: 800 1.3rem var(--title); }
@@ -74,9 +76,25 @@ dialog { border: 0; padding: 0; border-radius: 32px; width: min(420px, calc(100v
 details { background: #fff; border-radius: 22px; margin-top: 12px; box-shadow: 0 4px 0 #EAD7F0; } summary { cursor: pointer; padding: 18px 22px; font: 800 1.15rem/1.25 var(--title); } details p { padding: 0 22px 20px; color: var(--soft); max-width: 70ch; }
 .end { background: radial-gradient(80% 120% at 50% 0, #6A35B8, var(--night)); color: #fff; text-align: center; padding: 74px 20px 34px; } .end > img { border-radius: 28px; box-shadow: 0 14px 34px #0007; } .end h2 { margin: 20px 0 24px; } .end .cta { justify-content: center; } .ft { margin-top: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; font-size: .97rem; color: #CDBBEA; } 
 @media (max-width: 900px) { .bar nav { display: none; } .hin { grid-template-columns: 1fr; text-align: center; } .hero .lead { margin-left: auto; margin-right: auto; } .cta { justify-content: center; } .phones { height: 500px; margin-top: 14px; } .worlds { grid-template-columns: 1fr 1fr; } .big, .fr, .facts { grid-template-columns: 1fr; } .fr { padding: 36px 24px 0; } }
-@media (max-width: 350px) { .logo { font-size: 1.02rem; } .bar { gap: 8px; } }
-@media (max-width: 560px) { section { padding: 56px 0; } .hero { padding-top: 104px; } .hero .cta .btn { width: 100%; } .phones .ph { width: 214px; margin-left: -107px; } .phones .l { transform: translate(-104px, 54px) rotate(-9deg) scale(.82); } .phones .r { transform: translate(104px, 54px) rotate(9deg) scale(.82); } .phones { height: 440px; } .worlds { gap: 12px; } .wd { height: 206px; padding: 15px; } .wd b { font-size: 1.25rem; } .wd .fan img { width: 74px; } .wd:first-child .fan img { width: 92px; margin: 0 -9px; } .grid { grid-template-columns: 1fr 1fr; gap: 16px; } .cats { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 40px); margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; } .cats button { flex: none; } .tools input { flex-basis: 100%; } .pl { padding: 30px 24px 0; min-height: 0; } .two { min-height: 380px; } .two .ph { width: 178px; left: 0; } .two .ph + .ph { right: 0; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .wall { animation: none; } * { transition: none !important; } }
+@media (max-width: 560px) { section { padding: 56px 0; } .hero { padding-top: 104px; } .phones .ph { width: 214px; margin-left: -107px; } .phones .l { transform: translate(-104px, 54px) rotate(-9deg) scale(.82); } .phones .r { transform: translate(104px, 54px) rotate(9deg) scale(.82); } .phones { height: 440px; } .worlds { gap: 12px; } .wd { height: 206px; padding: 15px; } .wd b { font-size: 1.25rem; } .wd .fan img { width: 74px; } .wd:first-child .fan img { width: 92px; margin: 0 -9px; } .grid { grid-template-columns: 1fr 1fr; gap: 16px; } .cats { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 40px); margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; } .cats button { flex: none; } .tools input { flex-basis: 100%; } .pl { padding: 30px 24px 0; min-height: 0; } .two { min-height: 380px; } .two .ph { width: 178px; left: 0; } .two .ph + .ph { right: 0; } }
+@media (max-width: 700px) {
+  /* phones: one centred column */
+  h2, .lead, .pl, .fr, .fc, .wd { text-align: center; } .lead { margin-left: auto; margin-right: auto; text-wrap: balance; font-size: 1.05rem; }
+  .hero { padding-top: 96px; } .hero h1 { font-size: clamp(2.7rem, 14.4vw, 4rem); } .hero .lead { font-size: 1.08rem; margin: 12px auto 20px; }
+  .hero .cta { flex-wrap: nowrap; gap: 12px; } .hero .cta .btn { width: auto; flex: 1 1 0; padding: 8px 10px; font-size: 1.08rem; white-space: nowrap; } .hero .free { margin-top: 18px; font-size: .92rem; }
+  .phones { margin-top: 26px; } .ride { margin-top: -78px; }
+  .wd { align-items: center; padding: 16px 10px; } .fan { bottom: -26px; }
+  .wd { height: 196px; } .wd:first-child { height: 212px; } .fan { bottom: -30px; } .wd:not(:first-child) .fan img { width: 47%; margin: 0 -7%; } .pl .ph { margin-bottom: -120px; } .note { text-wrap: balance; } .phones .ph { animation: bob 5s ease-in-out infinite; } .phones .l { animation-delay: -1.6s; } .phones .r { animation-delay: -3.2s; }
+  .strip { gap: 18px; scroll-snap-type: x mandatory; padding-left: calc(50vw - 122px); padding-right: calc(50vw - 122px); } .strip figure { flex-basis: 244px; }
+  .pl p { margin-left: auto; margin-right: auto; text-wrap: balance; } .pl .ph { width: min(262px, 78%); }
+  .fr { padding: 38px 18px 0; } .fr ol { width: fit-content; max-width: 100%; margin: 24px auto 30px; text-align: left; } .fr li { line-height: 1.25; }
+  .two { width: 100%; max-width: 330px; margin: 0 auto; min-height: 0; aspect-ratio: 330/372; } .two .ph { width: 53%; left: 0; } .two .ph + .ph { right: 0; top: 11%; }
+  .fc svg { margin-left: auto; margin-right: auto; } .fc p { text-wrap: balance; } .facts { margin-bottom: 34px; }
+  .tools input { text-align: center; } summary { padding: 18px 20px; } .d .g { width: min(200px, 54vw); }
+  .end .btn { width: min(320px, 100%); }
+}
+@media (max-width: 350px) { .logo { font-size: 1.02rem; } .bar { gap: 8px; } .hero .cta { gap: 9px; } .hero .cta .btn { flex: 1 1 auto; font-size: .97rem; gap: 7px; padding: 8px 9px; min-width: 0; } .hero .cta svg { width: 22px; } .wd b { font-size: 1.12rem; } }
+@media (prefers-reduced-motion: reduce) { .phones .ph { animation: none; } html { scroll-behavior: auto; } .wall { animation: none; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -128,6 +146,8 @@ $('#cats').innerHTML = C.map(([k, n]) => `<button data-c="${k}">${n}</button>`).
 document.querySelector('.worlds').onclick = e => { const b = e.target.closest('.wd'); if (!b) return; cat = b.dataset.c; $('#q').value = ''; paint(); $('#games').scrollIntoView(); };
 $('#grid').onclick = e => { const b = e.target.closest('.g'); if (!b) return; const g = G.find(x => x.i === b.dataset.i); $('#dd').innerHTML = `<div class="g" style="background:${g.b}">${face(g)}</div><h3 id="dn">${esc(g.n)}</h3><p>${esc(g.d)}</p>${g.s ? '<p><b>Coming in the next update.</b></p>' : ''}<a class="btn" href="${STORE}">Get the app</a>`; $('#dlg').showModal(); };
 $('#dlg').onclick = e => { if (e.target.id === 'dlg' || e.target.closest('.x')) $('#dlg').close(); }; paint();
+// on a phone the picture row starts on the second game, so there is one to see on both sides
+if (innerWidth <= 700) { const r = $('.strip'), f = r.children[1]; r.scrollLeft = f.offsetLeft + f.offsetWidth / 2 - r.offsetLeft - r.clientWidth / 2; }
 // the coaster: each car follows the track by itself
 (() => { const NS = 'http://www.w3.org/2000/svg', trk = $('#trk'), sup = $('#sup'), tr = $('#train'), len = trk.getTotalLength(), cars = 'ludo candyquest pool chess tambola fistfury'.split(' ');
   for (let d = 0; d < len; d += 78) { const p = trk.getPointAtLength(d); if (p.x > -20 && p.x < 1460) { const l = document.createElementNS(NS, 'path'); l.setAttribute('d', `M${p.x} ${p.y + 8}V300`); sup.appendChild(l); } }
